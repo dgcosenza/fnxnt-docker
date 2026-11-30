@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/fnxnt-docker?logo=github)](https://github.com/dgcosenza/fnxnt-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/fnxnt?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/fnxnt)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/fnxnt/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/fnxnt)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/fnxnt-docker/pkgs/container/fnxnt)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/fnxnt-docker/pkgs/container/fnxnt)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/fnxnt-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-Apache--2.0-green?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/fnxnt-docker/blob/main/THIRD-PARTY-NOTICES.md)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/fnxnt-docker?logo=github)](https://github.com/dgcosenza/fnxnt-docker/issues)
@@ -32,6 +32,10 @@
 Maintainer: Daniel G. Cosenza from FNX Labs
 
 FNXNT is a network troubleshooting and diagnostics container built on the current Debian stable slim release. It provides netshoot-equivalent tooling, curated modern additions, a non-root user, a rich interactive shell, and a real container healthcheck. The image is rebuilt, scanned, signed, and published daily.
+
+- **Docker Hub:** [`dgcosenza/fnxnt`](https://hub.docker.com/r/dgcosenza/fnxnt)
+- **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/fnxnt`](https://github.com/dgcosenza/fnxnt-docker/pkgs/container/fnxnt) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/fnxnt`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed multi-arch digest)
 
 ## Current versions
 
@@ -45,6 +49,7 @@ FNXNT is a network troubleshooting and diagnostics container built on the curren
 | Last verified build (UTC) | `2026-11-30` |
 | Published multi-arch digest | `dgcosenza/fnxnt@sha256:6dd6d950c440de4e21071778dd7e907f60294f74a15582e806bdabcdbe086a18` |
 | GHCR mirror | `ghcr.io/dgcosenza/fnxnt@sha256:6dd6d950c440de4e21071778dd7e907f60294f74a15582e806bdabcdbe086a18` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/fnxnt@sha256:6dd6d950c440de4e21071778dd7e907f60294f74a15582e806bdabcdbe086a18` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (81 upstream-unfixed) |
 

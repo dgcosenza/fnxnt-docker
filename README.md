@@ -35,7 +35,7 @@ FNXNT is a network troubleshooting and diagnostics container built on the curren
 
 - **Docker Hub:** [`dgcosenza/fnxnt`](https://hub.docker.com/r/dgcosenza/fnxnt)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/fnxnt`](https://github.com/dgcosenza/fnxnt-docker/pkgs/container/fnxnt) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/fnxnt`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/fnxnt`](https://gitlab.com/dgcosenza/containers/container_registry/13089912) (identical signed multi-arch digest)
 
 ## Current versions
 
@@ -68,7 +68,7 @@ FNXNT is a network troubleshooting and diagnostics container built on the curren
 - `<version>-<YYYYMMDD>` — immutable date-stamped build
 - `sha-<short>` — git short SHA
 
-Available for `linux/amd64` and `linux/arm64` from `dgcosenza/fnxnt` and `ghcr.io/dgcosenza/fnxnt`. Both registries carry the identical signed multi-arch digest.
+Available for `linux/amd64` and `linux/arm64` from `dgcosenza/fnxnt`, `ghcr.io/dgcosenza/fnxnt`, and `registry.gitlab.com/dgcosenza/containers/fnxnt`. All three registries carry the identical signed multi-arch digest.
 
 ## Quick start
 
@@ -136,7 +136,7 @@ Replace the previous image reference with `dgcosenza/fnxnt@sha256:<digest>` (the
 - Trivy hard gate: `UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL`, `--ignore-unfixed`, exit code 1. Grype hard gate on the SPDX SBOM: `--only-fixed --fail-on negligible`. Both fail on **any fixable finding of any severity**, on each architecture. No gate is weakened for a release.
 - All Go tools are compiled from official pinned release sources with the patched Go 1.27.4 toolchain and with every Go module that has a published security fix advanced to a fixed version. Rust static binaries and the swaks script are pinned and SHA-256 verified.
 - Native `ubuntu-24.04-arm` runner builds and smoke-tests the arm64 image; no emulation gap.
-- Keyless Cosign signatures and signed SPDX/CycloneDX SBOM attestations on both registries; SLSA Build L3 provenance; Renovate, Dependabot, Hadolint, Gitleaks, public-content check, Scorecard, Dive, and Trivy SARIF upload are part of CI.
+- Keyless Cosign signatures and signed SPDX/CycloneDX SBOM attestations across Docker Hub, GHCR, and GitLab Container Registry; SLSA Build L3 provenance; Renovate, Dependabot, Hadolint, Gitleaks, public-content check, Scorecard, Dive, and Trivy SARIF upload are part of CI.
 - No secrets are baked into layers.
 
 Verify a published digest:
@@ -159,7 +159,7 @@ docker buildx build --platform linux/amd64,linux/arm64 -t fnxnt:multi .
 
 ## Update policy
 
-Every day CI checks the GitHub releases API (authenticated) for newer tool versions, resolves the current Debian stable slim digest, rebuilds with `--no-cache`, verifies checksums, runs the health/smoke tests on both architectures, scans with Trivy and Grype, signs and publishes date-stamped tags to both registries, syncs this overview to Docker Hub, and records upstream changes and fixed CVEs in `CHANGELOG.md`. Tool pins in the Dockerfile are advanced when a new upstream release passes the gates. No downgrades.
+Every day CI checks the GitHub releases API (authenticated) for newer tool versions, resolves the current Debian stable slim digest, rebuilds with `--no-cache`, verifies checksums, runs the health/smoke tests on both architectures, scans with Trivy and Grype, signs and publishes identical date-stamped tags to Docker Hub, GHCR, and GitLab Container Registry, syncs this overview to Docker Hub, and records upstream changes and fixed CVEs in `CHANGELOG.md`. Tool pins in the Dockerfile are advanced when a new upstream release passes the gates. No downgrades.
 
 ## Design decisions
 

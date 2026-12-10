@@ -11,7 +11,7 @@ mkdir -p /out /src
 
 # Modules with published fixes for findings present in the older upstream pins.
 PATCH_MODULES=(
-  golang.org/x/net@v0.63.0
+  golang.org/x/net@v0.64.0
   golang.org/x/crypto@v0.59.0
   golang.org/x/text@v0.44.0
   golang.org/x/sys@v0.50.0

@@ -46,12 +46,12 @@ FNXNT is a network troubleshooting and diagnostics container built on the curren
 | Base OS | `Debian 13.8 (stable-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 359.1 MB, arm64: 1117.2 MB` |
-| Last verified build (UTC) | `2026-12-10` |
-| Published multi-arch digest | `dgcosenza/fnxnt@sha256:a5d33466b0c87aab46d63badee30af805ce3d268d06409e966e857c7e070edb1` |
-| GHCR mirror | `ghcr.io/dgcosenza/fnxnt@sha256:a5d33466b0c87aab46d63badee30af805ce3d268d06409e966e857c7e070edb1` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/fnxnt@sha256:a5d33466b0c87aab46d63badee30af805ce3d268d06409e966e857c7e070edb1` |
+| Last verified build (UTC) | `2026-12-11` |
+| Published multi-arch digest | `dgcosenza/fnxnt@sha256:430a29659c6f48d0dac5258b248c35555178edd0e57db0810b964bf782a3d313` |
+| GHCR mirror | `ghcr.io/dgcosenza/fnxnt@sha256:430a29659c6f48d0dac5258b248c35555178edd0e57db0810b964bf782a3d313` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/fnxnt@sha256:430a29659c6f48d0dac5258b248c35555178edd0e57db0810b964bf782a3d313` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (87 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (85 upstream-unfixed) |
 
 **Recent upstream changes:**
 - **FNXNT:** `1.0.16` -> `1.0.16`

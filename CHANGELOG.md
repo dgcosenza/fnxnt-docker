@@ -18,8 +18,7 @@ Format: Keep a Changelog. Semantic Versioning.
   - `bcicen/ctop`: pinned `n/a`; latest `v0.7.7`
   - `projectcalico/calico`: pinned `n/a`; latest `v3.33.1`
 - Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (84 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/fnxnt@sha256:94347e6ea836510e6011aba52ffd54b818558c32b084e9d0302fe0ad60dd2616` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/fnxnt@sha256:cc9a7c981a3acdfe49f83771a01637eb7d26bd659ffb9fdabb697f61ebc49413` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ---
 
 ## [1.0.16] — 2026-12-12

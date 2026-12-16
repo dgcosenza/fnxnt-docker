@@ -24,10 +24,10 @@
   "base_image": "debian:13.8-slim",
   "base_digest": "sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0",
   "debian_version": "13.8",
-  "build_date": "2026-12-14",
-  "built_at_utc": "2026-12-14T23:06:37Z",
-  "image_digest": "dgcosenza/fnxnt@sha256:ee1bd78eef7fdbe761bc0d83933d987582c0ab580c7a9fb5ea8beba0f1d55b9c",
-  "ghcr_digest": "ghcr.io/dgcosenza/fnxnt@sha256:ee1bd78eef7fdbe761bc0d83933d987582c0ab580c7a9fb5ea8beba0f1d55b9c",
+  "build_date": "2026-12-16",
+  "built_at_utc": "2026-12-16T01:27:13Z",
+  "image_digest": "dgcosenza/fnxnt@sha256:c7d9ad68b3cb2dc196d72593d045df964472599f3add5e345f3c15c6d5b4060c",
+  "ghcr_digest": "ghcr.io/dgcosenza/fnxnt@sha256:c7d9ad68b3cb2dc196d72593d045df964472599f3add5e345f3c15c6d5b4060c",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2019-16224",
@@ -111,6 +111,7 @@
     "CVE-2026-88832",
     "CVE-2026-89147",
     "CVE-2026-90954",
+    "CVE-2026-91094",
     "CVE-2026-9538",
     "CVE-2026-97687",
     "CVE-2026-97689"

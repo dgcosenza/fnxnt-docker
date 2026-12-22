@@ -17,9 +17,8 @@ Format: Keep a Changelog. Semantic Versioning.
   - **Base image:** `debian:13.8-slim` pinned at `sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979`
   - `bcicen/ctop`: pinned `n/a`; latest `v0.7.7`
   - `projectcalico/calico`: pinned `n/a`; latest `v3.33.1`
-- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (90 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/fnxnt@sha256:856bae8d685a16405b637f275685a446b15d54ede53e883e68da3c31dafce14c` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (93 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/fnxnt@sha256:d991e99f7f036bc69affb95bb55a932cbb16d3e81fc5787469ecd3ea244225da` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ---
 
 ## [1.0.16] — 2026-12-21

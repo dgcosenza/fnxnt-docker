@@ -46,20 +46,20 @@ SHELL ["powershell.exe", "-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", 
 ARG TARGETARCH=amd64
 
 # 📦 Tool version pinning for reproducible builds
-# Versions verified as latest stable releases as of November 2026
+# Versions verified as latest stable releases as of December 2026
 ARG CTOP_VERSION=0.7.7
-ARG CALICO_VERSION=v3.33.0
+ARG CALICO_VERSION=v3.33.1
 ARG TERMSHARK_VERSION=2.4.0
 ARG GRPCURL_VERSION=1.9.4
-ARG FORTIO_VERSION=1.76.0
-ARG WEBSOCAT_VERSION=1.14.1
+ARG FORTIO_VERSION=1.77.0
+ARG WEBSOCAT_VERSION=1.14.2
 ARG TRIPPY_VERSION=0.13.0
 ARG HEY_VERSION=0.1.5
-ARG KUBECOLOR_VERSION=v0.8.0
+ARG KUBECOLOR_VERSION=v0.9.0
 ARG KUBECTX_VERSION=v0.11.0
 ARG KUBENS_VERSION=v0.11.0
-ARG KUBELOGIN_VERSION=v1.36.4
-ARG GO_VERSION=1.27.3
+ARG KUBELOGIN_VERSION=v1.36.5
+ARG GO_VERSION=1.27.5
 
 # 🔒 Validate architecture
 RUN if ('${TARGETARCH}' -ne 'amd64') { throw 'Unsupported architecture. This Dockerfile supports only amd64.' }
@@ -192,21 +192,22 @@ SHELL ["powershell.exe", "-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", 
 
 # 🔒 Validate architecture
 ARG TARGETARCH=amd64
-ARG FNXNT_VERSION=1.0.14
+ARG FNXNT_VERSION=1.0.17
 
 RUN if ('${TARGETARCH}' -ne 'amd64') { throw 'Unsupported architecture. This image is amd64 only.' }
 
 # 🏷️ Image metadata using OCI standard labels
 # Provides rich metadata for container registries and orchestration platforms
-LABEL maintainer="FNXNT Project" `
+LABEL maintainer="Daniel G. Cosenza from FNX Labs" `
       org.opencontainers.image.title="FNXNT-Windows" `
-      org.opencontainers.image.description="Hardened network diagnostics toolkit for Windows amd64" `
-      org.opencontainers.image.vendor="FNXNT Project" `
+      org.opencontainers.image.description="Hardened network diagnostics toolkit for Windows amd64, maintained by Daniel G. Cosenza from FNX Labs." `
+      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" `
+      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" `
       org.opencontainers.image.version="${FNXNT_VERSION}" `
-      org.opencontainers.image.source="https://github.com/nicolaka/netshoot" `
+      org.opencontainers.image.source="https://github.com/dgcosenza/fnxnt-docker" `
       org.opencontainers.image.licenses="Apache-2.0 AND MIT" `
       org.opencontainers.image.base.name="mcr.microsoft.com/windows/servercore:ltsc2022" `
-      org.opencontainers.image.documentation="https://github.com/nicolaka/netshoot"
+      org.opencontainers.image.documentation="https://github.com/dgcosenza/fnxnt-docker#readme"
 
 # 🌍 Environment configuration
 ENV FNXNT_VERSION=${FNXNT_VERSION} `
@@ -326,16 +327,16 @@ RUN $ErrorActionPreference = 'Stop'; `
         '', `
         '    ---------------------------------------------------------------', `
         '', `
-        '    TOOL VERSIONS (Latest as of November 2026)', `
+        '    TOOL VERSIONS (Latest as of December 2026)', `
         '    ---------------------------------------------------------------', `
         '', `
         '    ctop       v0.7.7          grpcurl     v1.9.4', `
-        '    calicoctl  v3.33.0         fortio      v1.76.0', `
-        '    termshark  v2.4.0          websocat    v1.14.1', `
+        '    calicoctl  v3.33.1         fortio      v1.77.0', `
+        '    termshark  v2.4.0          websocat    v1.14.2', `
         '    trippy     v0.13.0         hey         v0.1.5', `
-        '    kubectl    latest stable   kubecolor   v0.8.0', `
+        '    kubectl    latest stable   kubecolor   v0.9.0', `
         '    kubectx    v0.11.0         kubens      v0.11.0', `
-        '    kubelogin  v1.36.4         Go (build)  1.27.3', `
+        '    kubelogin  v1.36.5         Go (build)  1.27.5', `
         '', `
         '    ---------------------------------------------------------------', `
         '', `
@@ -484,7 +485,7 @@ RUN $ErrorActionPreference = 'Stop'; `
 # 🏥 Container health check
 # Ensures the container networking stack is functional
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 `
-    CMD cmd /S /C "ping -n 1 127.0.0.1 >NUL || exit /b 1"
+    CMD ["cmd", "/S", "/C", "ping -n 1 127.0.0.1 >NUL || exit /b 1"]
 
 # 🏠 Set working directory
 WORKDIR C:/

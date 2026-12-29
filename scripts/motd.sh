@@ -164,16 +164,17 @@ fnxnt_print_banner() {
 
     ─────────────────────────────────────────────────────────────────────────
 
-    📊 TOOL VERSIONS (Latest as of November 2026)
+    📊 TOOL VERSIONS (Latest as of December 2026)
     ─────────────────────────────────────────────────────────────────────────
     
     • ctop       v0.7.7          • grpcurl     v1.9.4
-    • calicoctl  v3.33.0         • fortio      v1.76.0
-    • termshark  v2.4.0          • websocat    v1.14.1
+    • calicoctl  v3.33.1         • fortio      v1.77.0
+    • termshark  v2.4.0          • websocat    v1.14.2
     • trippy     v0.13.0         • hey         v0.1.5
-    • kubectl    latest stable   • Debian      13.8 (stable)
-    • kubecolor  v0.8.0          • kubectx    v0.11.0
-    • kubens     v0.11.0         • kubelogin  v1.36.4
+    • kubectl    v1.38.0         • Debian      13.8 (stable)
+    • kubecolor  v0.9.0          • kubectx     v0.11.0
+    • kubens     v0.11.0         • kubelogin   v1.36.5
+    • yq         v4.55.1         • swaks       v20240103.0
 
     ─────────────────────────────────────────────────────────────────────────
 

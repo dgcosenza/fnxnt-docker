@@ -4,9 +4,10 @@
 # Upstream: https://github.com/nicolaka/netshoot (Apache-2.0)
 # Maintainer: Daniel G. Cosenza from FNX Labs
 
-ARG GO_BASE=golang:1.27.5-trixie@sha256:523e75d7317f946a01ec5c2be132f9b54a7440a23c82cc1c05410652921e8001
-ARG DEBIAN_BASE=debian:13.8-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
-ARG FNXNT_VERSION=1.0.16
+ARG GO_BASE=golang:1.27.5-trixie@sha256:9e90ede802d84ae4c908cea5ebd9751386bd5c925d94e51c45b38844341e4e50
+ARG DEBIAN_BASE=debian:13.8-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
+ARG FNXNT_VERSION=1.0.17
+ARG OHMYZSH_COMMIT=e6e7b7e896247a4069081ed339c941a956b296e9
 ARG IMAGE_CREATED=1970-01-01T00:00:00Z
 ARG IMAGE_REVISION=dev
 ARG IMAGE_SOURCE=https://github.com/dgcosenza/fnxnt-docker
@@ -39,6 +40,7 @@ FROM ${DEBIAN_BASE}
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 ARG FNXNT_VERSION
+ARG OHMYZSH_COMMIT
 ARG IMAGE_CREATED
 ARG IMAGE_REVISION
 ARG IMAGE_SOURCE
@@ -79,7 +81,7 @@ RUN apt-get -o Acquire::Retries=5 update \
         ngrep openssh-client openssl perl python3 python3-pip python3-scapy \
         python3-setuptools ruby snmp socat speedtest-cli strace tcpdump \
         tcptraceroute telnet tini tmux traceroute tshark tzdata util-linux vim \
-        wget yq zsh zsh-common \
+        wget zsh zsh-common \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* \
     && echo "Debian package installation complete"
@@ -87,7 +89,12 @@ RUN apt-get -o Acquire::Retries=5 update \
 COPY --from=binary-builder /out/ /usr/local/bin/
 
 RUN set -eux; \
-    git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh.git /root/.oh-my-zsh; \
+    git init /root/.oh-my-zsh; \
+    git -C /root/.oh-my-zsh remote add origin https://github.com/ohmyzsh/ohmyzsh.git; \
+    git -C /root/.oh-my-zsh fetch --depth 1 origin "${OHMYZSH_COMMIT}"; \
+    git -C /root/.oh-my-zsh checkout --detach FETCH_HEAD; \
+    test "$(git -C /root/.oh-my-zsh rev-parse HEAD)" = "${OHMYZSH_COMMIT}"; \
+    rm -rf /root/.oh-my-zsh/.git; \
     cp /root/.oh-my-zsh/templates/zshrc.zsh-template /root/.zshrc; \
     sed -i 's/ZSH_THEME="robbyrussell"/ZSH_THEME="agnoster"/' /root/.zshrc; \
     sed -i 's/plugins=(git)/plugins=(git docker kubectl docker-compose)/' /root/.zshrc; \
@@ -151,10 +158,10 @@ else
 fi
 EOF
 
-# hadolint ignore=DL3013
-RUN set -eux; \
+RUN --mount=type=bind,source=requirements.txt,target=/run/requirements.txt \
+    set -eux; \
     pip3 install --no-cache-dir --break-system-packages --ignore-installed \
-        dnspython jaraco-context netaddr netifaces2 pyshark requests setuptools wheel; \
+        --require-hashes --no-deps -r /run/requirements.txt; \
     rm -rf /usr/lib/python3/dist-packages/setuptools /usr/lib/python3/dist-packages/setuptools-*.dist-info; \
     rm -rf /root/.cache/pip /tmp/* /var/tmp/*
 
@@ -311,8 +318,6 @@ RUN rm -rf \
     /tmp/* \
     /var/tmp/* \
     /var/log/* \
-    /root/.oh-my-zsh/.git \
-    /home/netuser/.oh-my-zsh/.git \
     /usr/share/man/* \
     /usr/share/doc/*
 

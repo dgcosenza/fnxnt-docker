@@ -64,8 +64,8 @@ cd /src
 patch_and_build grpcurl fullstorydev/grpcurl v1.9.4 ./cmd/grpcurl .
 patch_and_build fortio fortio/fortio v1.77.0 . .
 patch_and_build kubecolor kubecolor/kubecolor v0.9.0 . .
-patch_and_build kubelogin int128/kubelogin v1.36.4 . .
-patch_and_build yq mikefarah/yq v4.54.3 . .
+patch_and_build kubelogin int128/kubelogin v1.36.5 . .
+patch_and_build yq mikefarah/yq v4.55.1 . .
 patch_and_build termshark gcla/termshark v2.4.0 ./cmd/termshark .
 
 # hey: pinned upstream commit.
@@ -91,7 +91,7 @@ patch_and_build calicoctl projectcalico/calico v3.33.1 ./calicoctl/calicoctl .
 
 # kubectl: Kubernetes official release source (vendored modules removed so the
 # patched dependency versions from PATCH_MODULES are actually used).
-patch_and_build kubectl kubernetes/kubernetes v1.37.3 . ./cmd/kubectl
+patch_and_build kubectl kubernetes/kubernetes v1.38.0 . ./cmd/kubectl
 
 # Rust static binaries and the swaks script keep SHA-256 verification.
 verify_download() {

@@ -158,10 +158,10 @@ else
 fi
 EOF
 
-RUN --mount=type=bind,source=requirements.txt,target=/tmp/requirements.txt \
+RUN --mount=type=bind,source=requirements.txt,target=/run/requirements.txt \
     set -eux; \
     pip3 install --no-cache-dir --break-system-packages --ignore-installed \
-        --require-hashes --no-deps -r /tmp/requirements.txt; \
+        --require-hashes --no-deps -r /run/requirements.txt; \
     rm -rf /usr/lib/python3/dist-packages/setuptools /usr/lib/python3/dist-packages/setuptools-*.dist-info; \
     rm -rf /root/.cache/pip /tmp/* /var/tmp/*
 

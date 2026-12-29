@@ -44,23 +44,23 @@ FNXNT is a network troubleshooting and diagnostics container built on the curren
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| FNXNT | `1.0.16` |
+| FNXNT | `1.0.17` |
 | Base OS | `Debian 13.8 (stable-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
-| Uncompressed size (per arch) | `amd64: 349.1 MB, arm64: 1080.1 MB` |
-| Last verified build (UTC) | `2026-12-28` |
-| Published multi-arch digest | `dgcosenza/fnxnt@sha256:b9354d6386d88be35ea0dfb22d55166310d47bb57c393a5e0062a97003633a06` |
-| GHCR mirror | `ghcr.io/dgcosenza/fnxnt@sha256:b9354d6386d88be35ea0dfb22d55166310d47bb57c393a5e0062a97003633a06` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/fnxnt@sha256:b9354d6386d88be35ea0dfb22d55166310d47bb57c393a5e0062a97003633a06` |
+| Uncompressed size (per arch) | `amd64: 340.0 MB, arm64: 1069.9 MB` |
+| Last verified build (UTC) | `2026-12-29` |
+| Published multi-arch digest | `dgcosenza/fnxnt@sha256:001295a22d94fe9ecabcf6e5421fbfc090f466c45626184fe666d645f8aadca8` |
+| GHCR mirror | `ghcr.io/dgcosenza/fnxnt@sha256:001295a22d94fe9ecabcf6e5421fbfc090f466c45626184fe666d645f8aadca8` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/fnxnt@sha256:001295a22d94fe9ecabcf6e5421fbfc090f466c45626184fe666d645f8aadca8` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (96 upstream-unfixed) |
 
 **Recent upstream changes:**
-- **FNXNT:** `1.0.16` -> `1.0.16`
-- **Version changed:** `no`
+- **FNXNT:** `1.0.16` -> `1.0.17`
+- **Version changed:** `yes`
 - **Base image:** `debian:13.8-slim` pinned at `sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979`
-- `bcicen/ctop`: pinned `n/a`; latest `v0.7.7`
-- `projectcalico/calico`: pinned `n/a`; latest `v3.33.1`
+- `bcicen/ctop`: pinned `v0.7.7`; latest `v0.7.7` (up to date)
+- `projectcalico/calico`: pinned `v3.33.1`; latest `v3.33.1` (up to date)
 <!-- versions:end -->
 
 ## Supported tags

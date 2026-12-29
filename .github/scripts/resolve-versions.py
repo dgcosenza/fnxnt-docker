@@ -70,6 +70,19 @@ def pinned_arg(dockerfile: str, name: str) -> str:
     return m.group(1).strip().strip('"') if m else ""
 
 
+def pinned_in_build_script(script: str, repo: str) -> str:
+    patterns = [
+        rf"patch_and_build\s+\S+\s+{re.escape(repo)}\s+(\S+)",
+        rf"--branch\s+(\S+)\s+https://github\.com/{re.escape(repo)}\.git",
+        rf"https://github\.com/{re.escape(repo)}/releases/download/([^/]+)/",
+    ]
+    for pat in patterns:
+        m = re.search(pat, script)
+        if m:
+            return m.group(1).strip().strip('"')
+    return ""
+
+
 def main() -> None:
     dockerfile = Path("Dockerfile").read_text(encoding="utf-8")
     m = VERSION_RE.search(dockerfile)
@@ -95,7 +108,15 @@ def main() -> None:
     build_date = now.strftime("%Y-%m-%d")
     created = now.strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    pins = {repo: pinned_arg(dockerfile, arg) for repo, arg in TOOL_PINS.items()}
+    build_script = (
+        Path("scripts/build-tools.sh").read_text(encoding="utf-8")
+        if Path("scripts/build-tools.sh").exists()
+        else ""
+    )
+    pins = {
+        repo: pinned_arg(dockerfile, arg) or pinned_in_build_script(build_script, repo)
+        for repo, arg in TOOL_PINS.items()
+    }
     releases: dict[str, str] = {}
     for repo in TOOL_PINS:
         try:

@@ -14,4 +14,4 @@ jobs:
     name: Gitleaks secret scan
     permissions:
       contents: read
-    uses: dgcosenza/dgcosenza.github.io/.github/workflows/reusable-gitleaks.yml@d52de17ce28a6d7a056155b6b225f2491cb8345d
+    uses: dgcosenza/dgcosenza.github.io/.github/workflows/reusable-gitleaks.yml@bdcbc09ffdca4ce67c6d2479273ecc4bdf976711

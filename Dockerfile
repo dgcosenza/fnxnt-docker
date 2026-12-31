@@ -82,6 +82,13 @@ RUN apt-get -o Acquire::Retries=5 update \
         python3-setuptools ruby snmp socat speedtest-cli strace tcpdump \
         tcptraceroute telnet tini tmux traceroute tshark tzdata util-linux vim \
         wget zsh zsh-common \
+    && rm -rf \
+        /usr/lib/ruby/gems/*/specifications/debug-*.gemspec \
+        /usr/lib/ruby/gems/*/gems/debug-* \
+        /usr/lib/ruby/gems/*/extensions/*/*/debug-* \
+        /usr/lib/ruby/gems/*/cache/debug-* \
+        /usr/lib/ruby/gems/*/bin/rdbg \
+        /usr/bin/rdbg* \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* \
     && echo "Debian package installation complete"

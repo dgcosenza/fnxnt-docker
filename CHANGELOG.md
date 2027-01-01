@@ -6,6 +6,22 @@ Format: Keep a Changelog. Semantic Versioning.
 
 <!-- changelog:auto -->
 
+## [1.0.17] — 2027-01-01
+
+### Automated Daily Build
+- Verified components: FNXNT `1.0.17`, Base OS `Debian 13.8 (stable-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - **FNXNT:** `1.0.17` -> `1.0.17`
+  - **Version changed:** `no`
+  - **Base image:** `debian:13.8-slim` pinned at `sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979`
+  - `bcicen/ctop`: pinned `v0.7.7`; latest `v0.7.7` (up to date)
+  - `projectcalico/calico`: pinned `v3.33.1`; latest `v3.33.1` (up to date)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (97 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/fnxnt@sha256:17ab3fd7fc444d309bb4f1b1c8113289a13dfec4e29f4e25f3c91232b6c0513f` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [1.0.17] — 2026-12-31
 
 ### Automated Daily Build

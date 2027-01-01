@@ -1,4 +1,4 @@
-# FNXNT — Fenix' Networking Tools
+# FNXNT - Fenix' Networking Tools
 
 [![Daily CI](https://github.com/dgcosenza/fnxnt-docker/actions/workflows/daily.yml/badge.svg)](https://github.com/dgcosenza/fnxnt-docker/actions/workflows/daily.yml)
 [![OpenSSF Scorecard Workflow](https://github.com/dgcosenza/fnxnt-docker/actions/workflows/scorecard.yml/badge.svg)](https://github.com/dgcosenza/fnxnt-docker/actions/workflows/scorecard.yml)
@@ -30,6 +30,8 @@
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/fnxnt-docker?logo=github)](https://github.com/dgcosenza/fnxnt-docker/issues)
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
+
+> **What it is for (Networking, DNS & VPN):** Swiss-army-knife network troubleshooting container (netshoot parity) packed with tcpdump, curl, dig, mtr, nmap, iperf3, socat, and iproute2 for debugging Docker and Kubernetes networks.
 
 Maintainer: Daniel G. Cosenza from FNX Labs
 
@@ -65,10 +67,10 @@ FNXNT is a network troubleshooting and diagnostics container built on the curren
 
 ## Supported tags
 
-- `latest` — latest successful build
-- `<version>` — pinned FNXNT version, e.g. `1.0.16`
-- `<version>-<YYYYMMDD>` — immutable date-stamped build
-- `sha-<short>` — git short SHA
+- `latest` - latest successful build
+- `<version>` - pinned FNXNT version, e.g. `1.0.16`
+- `<version>-<YYYYMMDD>` - immutable date-stamped build
+- `sha-<short>` - git short SHA
 
 Available for `linux/amd64` and `linux/arm64` from `dgcosenza/fnxnt`, `ghcr.io/dgcosenza/fnxnt`, and `registry.gitlab.com/dgcosenza/containers/fnxnt`. All three registries carry the identical signed multi-arch digest.
 
@@ -181,4 +183,4 @@ Maintainer: Daniel G. Cosenza from FNX Labs. Upstream project: https://github.co
 
 ## Retention Policy
 
-**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays - see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
